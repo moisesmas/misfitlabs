@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misfit Labs · Estudio de ingeniería e innovación</title>
+<meta name="description" content="Misfit Labs es un estudio de ingeniería e innovación en Alicante: inteligencia artificial, robótica, datos, software, transformación digital, I+D+i y formación.">
+<meta property="og:title" content="Misfit Labs · Estudio de ingeniería e innovación">
+<meta property="og:description" content="IA, software y robótica que funcionan en tu empresa real.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#FAFAF8;color:#141414;font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#4E6A00}a:hover{color:#141414}
+h1,h2,h3,p,ul{margin:0}
+img{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px)}
+.lbl{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:#55554F}
+.h1{font-size:56px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.h1.xl{font-size:64px;letter-spacing:-.035em}
+.h2{font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.03em}
+.h3{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.h4{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.lead{font-size:20px;line-height:30px}
+.body-lg{font-size:18px;line-height:28px}
+.small{font-size:14px;line-height:20px}
+.stack{display:flex;flex-direction:column}
+.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}.g40{gap:40px}
+.btn{font:600 15px/20px "Space Grotesk",sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:12px 24px;border:1px solid transparent;border-radius:0;cursor:pointer;text-decoration:none}
+.btn-p{background:#141414;color:#F2F1EC}.btn-p:hover{background:#2c2c2a;color:#F2F1EC}
+.btn-a{background:#C8F031;color:#141414}.btn-a:hover{background:#d6f65e;color:#141414}
+.btn-s{background:transparent;color:inherit;border-color:#76766F}.btn-s:hover{border-color:currentColor;color:inherit}
+.btn-ac{background:#111111;color:#FFC400;border-radius:2.5px}.btn-ac:hover{background:#2a2a2a;color:#FFC400}
+a:focus-visible,button:focus-visible{outline:2px solid #4E6A00;outline-offset:2px}
+.dark a:focus-visible,.dark button:focus-visible{outline-color:#C8F031}
+.mark{display:inline-block;width:8px;height:8px;background:currentColor;transform:rotate(18deg);flex:none}
+.mark-l{color:#C8F031}
+.tag{display:inline-flex;align-self:flex-start;gap:6px;padding:6px 10px;background:#141414;color:#F2F1EC}
+.tag.lime{background:#C8F031;color:#141414}
+.tag-ac{align-self:flex-start;font-family:"Martian Mono",monospace;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;padding:6px 10px;background:#FFC400;color:#111111;border-radius:2.5px}
+/* cabecera */
+header{background:#FAFAF8;border-bottom:1px solid #DCDCD6;position:sticky;top:0;z-index:10}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-top:12px;padding-bottom:12px}
+.hdr nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.navl{font:500 15px/20px "Space Grotesk",sans-serif;color:#141414;text-decoration:none;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+.navl:hover{color:#55554F}.navl[aria-current="page"]{box-shadow:inset 0 -2px 0 #141414}
+/* bloques */
+.sec{padding-top:80px;padding-bottom:96px}
+.sun{background:#F2F1EC}
+.dark{background:#141414;color:#F2F1EC}.dark .muted{color:#A3A39C}
+.alu{background:#D7D8D6;color:#111111}
+.row{display:flex;flex-wrap:wrap}
+.grow{flex:999 1 480px;min-width:0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid-fit{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{display:flex;flex-direction:column;gap:12px;padding:24px;background:#FFFFFF;border:1px solid #DCDCD6;min-height:220px;color:inherit;text-decoration:none}
+a.card:hover{border-color:#141414;color:inherit}
+.card.dark{background:#141414;border-color:#141414;color:#F2F1EC}a.card.dark:hover{border-color:#C8F031;color:#F2F1EC}
+.rule{border-top:2px solid #141414;padding-top:16px}
+.lrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;padding:28px 0;border-top:1px solid #DCDCD6;color:inherit;text-decoration:none}
+.lrow:hover{color:inherit}.lrow:hover .go{text-decoration:underline}
+.go{color:#141414;font-weight:600;white-space:nowrap}
+.retic{background:#141414;padding:56px;display:grid;grid-template-columns:repeat(3,72px);gap:18px}
+.retic i{height:72px;background:#F2F1EC}.retic i:last-child{background:#C8F031;transform:translate(18px,18px) rotate(18deg)}
+ul.list{list-style:none;padding:0}
+ul.list li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid #DCDCD6;font-size:17px;line-height:26px}
+/* formulario */
+.fld{font:400 16px/24px "Space Grotesk",sans-serif;padding:10px 12px;border:1px solid #76766F;border-radius:2px;background:#FFFFFF;color:#141414;width:100%}
+.fld:focus{outline:2px solid #4E6A00;outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:6px}
+/* pie */
+footer a.fl,footer button.fl{color:#F2F1EC;font-size:14px;line-height:28px;text-decoration:none}
+footer a.fl:hover{text-decoration:underline;color:#F2F1EC}
+.page[hidden]{display:none}
+@media (max-width:760px){.hide-m{display:none !important}.h1,.h1.xl{font-size:40px}.h2{font-size:32px}.sec{padding-top:56px;padding-bottom:64px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap hdr">
+<a href="#/" aria-label="Misfit Labs, ir al inicio" style="padding:8px 0"><img src="assets/misfit-lockup.svg" alt="misfit labs" style="height:28px;width:auto"></a>
+<nav aria-label="Principal">
+<a class="navl" href="#/servicios" data-nav="servicios">Servicios</a>
+<a class="navl" href="#/salud" data-nav="salud">Salud</a>
+<a class="navl" href="#/academy" data-nav="academy">Academy</a>
+<a class="navl" href="#/como-trabajamos" data-nav="como-trabajamos">Cómo trabajamos</a>
+<a class="navl" href="#/nosotros" data-nav="nosotros">Nosotros</a>
+<a class="btn btn-p" href="#/contacto"><span class="mark mark-l"></span>Hablemos</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<!-- INICIO -->
+<div class="page" data-page="inicio">
+<section class="wrap row" style="gap:48px;align-items:center;padding-top:96px;padding-bottom:96px">
+<div class="grow stack g24">
+<p class="lbl muted">Estudio de ingeniería e innovación · Alicante</p>
+<h1 class="h1 xl">IA, software y robótica que funcionan en tu empresa real.</h1>
+<p class="lead muted" style="max-width:600px">Empezamos por un caso de uso real, medido y acotado. Cuando funciona, lo hacemos crecer. Seniority enterprise, sin plantillas y sin planos eternos.</p>
+<div class="row" style="gap:12px;padding-top:8px">
+<a class="btn btn-p" href="#/contacto"><span class="mark mark-l"></span>Cuéntanos tu caso</a>
+<a class="btn btn-s" href="#/servicios">Ver servicios</a>
+</div>
+</div>
+<div class="hide-m" style="flex:1 1 320px;display:flex;justify-content:center">
+<div class="retic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</section>
+
+<section style="border-top:1px solid #DCDCD6">
+<div class="wrap sec stack g40">
+<div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+<div class="stack g12"><p class="lbl muted">01 / Qué hacemos</p><h2 class="h2">Siete prácticas, un mismo método.</h2></div>
+<a class="btn btn-s" href="#/servicios">Todos los servicios</a>
+</div>
+<div class="grid" id="home-cards"></div>
+</div>
+</section>
+
+<section class="sun">
+<div class="wrap sec stack g40">
+<div class="stack g12"><p class="lbl muted">02 / Cómo trabajamos</p><h2 class="h2">Primero una mejora. Después, el mapa.</h2></div>
+<div class="grid-fit" id="home-steps"></div>
+<div><a class="btn btn-s" href="#/como-trabajamos">Ver el método</a></div>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap row" style="padding-top:80px;padding-bottom:80px;gap:40px;align-items:center;justify-content:space-between">
+<div class="grow stack g16">
+<p class="lbl" style="color:#C8F031">Sector · Salud</p>
+<h2 class="h2">Donde la IA tiene que ser rigurosa por obligación.</h2>
+<p class="body-lg muted" style="max-width:620px">Diseñamos y desarrollamos soluciones para servicios de salud públicos y privados, con la normativa sanitaria y de protección de datos desde el primer día.</p>
+</div>
+<a class="btn btn-a" href="#/salud"><span class="mark"></span>IA para salud</a>
+</div>
+</section>
+
+<section class="alu">
+<div class="wrap row" style="padding-top:80px;padding-bottom:80px;gap:40px;align-items:center;justify-content:space-between">
+<div class="grow stack g16">
+<span class="tag-ac">ML/07 ACADEMY</span>
+<h2 class="h2">Formación en IA que se usa el lunes.</h2>
+<p class="body-lg" style="color:#3d3d3a;max-width:620px">Programas in-company, presenciales, online o mixtos, con casos del propio equipo y un temario que se actualiza por versiones.</p>
+</div>
+<a class="btn btn-ac" href="#/academy">Ver Academy</a>
+</div>
+</section>
+
+<section class="wrap stack g24" style="padding-top:96px;padding-bottom:96px;align-items:flex-start">
+<p class="lbl muted">03 / Empecemos</p>
+<h2 class="h2" style="font-size:48px;max-width:820px">¿Tienes un proceso que se podría hacer mejor? Cuéntanoslo en cinco líneas.</h2>
+<a class="btn btn-p" href="#/contacto"><span class="mark mark-l"></span>Hablemos</a>
+</section>
+</div>
+
+<!-- SERVICIOS -->
+<div class="page" data-page="servicios" hidden>
+<section class="wrap stack g20" style="padding-top:80px;padding-bottom:48px">
+<p class="lbl muted">Servicios</p>
+<h1 class="h1" style="max-width:900px">Ingeniería a la medida de tu problema.</h1>
+<p class="body-lg muted" style="max-width:680px">Siete prácticas que se combinan según el problema. Cada proyecto empieza con un diagnóstico corto y una primera mejora que se puede medir.</p>
+</section>
+<section class="wrap stack" style="padding-bottom:96px">
+<div id="serv-list" class="stack"></div>
+<a class="lrow" href="#/salud" style="border-bottom:1px solid #DCDCD6">
+<span class="stack g10"><span class="lbl" style="color:#4E6A00">Sector · Salud</span><span class="h3">Salud y ciencias de la vida</span></span>
+<span class="muted" style="font-size:16px;line-height:24px">Las siete prácticas aplicadas a servicios sanitarios y sociosanitarios. <span class="go">Ver detalle →</span></span>
+</a>
+</section>
+</div>
+
+<!-- DETALLE DE PRÁCTICA -->
+<div class="page" data-page="practica" hidden>
+<section class="dark">
+<div class="wrap stack g20" style="padding-top:72px;padding-bottom:72px">
+<a class="lbl" href="#/servicios" style="color:#A3A39C;text-decoration:none;align-self:flex-start">← Servicios</a>
+<span class="lbl tag lime" id="p-tag"></span>
+<h1 class="h1" style="max-width:900px" id="p-title"></h1>
+<p class="lead muted" style="max-width:720px" id="p-intro"></p>
+</div>
+</section>
+<section class="wrap row" style="padding-top:72px;padding-bottom:96px;gap:48px">
+<div class="grow stack g20">
+<h2 class="h3">Qué hacemos</h2>
+<ul class="list" id="p-items"></ul>
+</div>
+<aside class="sun stack g16" style="flex:1 1 300px;align-self:flex-start;padding:28px">
+<p class="lbl muted">Para quién</p>
+<p style="font-size:16px;line-height:24px" id="p-para"></p>
+<a class="btn btn-p" id="p-cta" href="#/contacto" style="align-self:flex-start"><span class="mark mark-l"></span>Hablemos de esto</a>
+</aside>
+</section>
+</div>
+
+<!-- SALUD -->
+<div class="page" data-page="salud" hidden>
+<section class="dark">
+<div class="wrap stack g20" style="padding-top:80px;padding-bottom:80px">
+<p class="lbl" style="color:#C8F031">Sector · Salud y ciencias de la vida</p>
+<h1 class="h1" style="max-width:900px">Tecnología sanitaria con el rigor que exige el sector.</h1>
+<p class="lead muted" style="max-width:720px">Diseñamos, desarrollamos e implantamos soluciones de IA y software para servicios de salud, sociosanitarios y de ciencias de la vida. Con consultoría y formación para los equipos que las usan.</p>
+</div>
+</section>
+<section class="wrap grid" style="padding-top:72px;padding-bottom:48px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))" id="salud-grid"></section>
+<section class="wrap" style="padding-bottom:96px">
+<div class="sun row" style="padding:32px;gap:24px;align-items:center;justify-content:space-between">
+<p style="flex:999 1 420px;font-size:16px;line-height:24px"><strong>Regulación primero.</strong> Cuando una solución es producto sanitario o sistema de historia clínica electrónica, solo se comercializa con las licencias, certificaciones y registros que exige la normativa.</p>
+<a class="btn btn-p" href="#/contacto/salud"><span class="mark mark-l"></span>Hablemos de tu proyecto</a>
+</div>
+</section>
+</div>
+
+<!-- ACADEMY -->
+<div class="page" data-page="academy" hidden>
+<section style="background:#111111;color:#D7D8D6">
+<div class="wrap row" style="padding-top:80px;padding-bottom:80px;gap:48px;align-items:center">
+<div class="stack g20" style="flex:999 1 520px">
+<span class="tag-ac">ML/07 ACADEMY</span>
+<h1 class="h1" style="color:#FFFFFF">Formación en IA para equipos que tienen trabajo que hacer.</h1>
+<p class="lead" style="max-width:640px">Misfit Labs Academy diseña e imparte formación no reglada en tecnología, innovación, inteligencia artificial y gestión. Con los casos de tu equipo, no con ejemplos de manual.</p>
+</div>
+<div class="hide-m" aria-hidden="true" style="flex:1 1 220px;display:flex;justify-content:center">
+<div style="width:160px;height:160px;background:#FFC400;border:3px solid #D7D8D6;border-radius:12px;transform:rotate(18deg)"></div>
+</div>
+</div>
+</section>
+<section class="alu">
+<div class="wrap stack g32" style="padding-top:72px;padding-bottom:96px">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))" id="academy-grid"></div>
+<div><a class="btn btn-ac" href="#/contacto/academy">Pide un programa para tu equipo</a></div>
+</div>
+</section>
+</div>
+
+<!-- CÓMO TRABAJAMOS -->
+<div class="page" data-page="como-trabajamos" hidden>
+<section class="wrap stack g20" style="padding-top:80px;padding-bottom:56px">
+<p class="lbl muted">Cómo trabajamos</p>
+<h1 class="h1" style="max-width:900px">Primero una mejora. Después, el mapa.</h1>
+<p class="body-lg muted" style="max-width:700px">Nada de seis meses de análisis antes de ver un resultado. Elegimos una persona, una tarea y un caso real, y medimos si mejora.</p>
+</section>
+<section class="wrap stack" style="padding-bottom:72px" id="metodo-steps"></section>
+<section class="sun">
+<div class="wrap stack g32" style="padding-top:72px;padding-bottom:96px">
+<h2 class="h3" style="font-size:32px">Tres reglas que no negociamos</h2>
+<div class="grid-fit" id="metodo-rules"></div>
+</div>
+</section>
+</div>
+
+<!-- NOSOTROS -->
+<div class="page" data-page="nosotros" hidden>
+<section class="wrap stack g20" style="padding-top:80px;padding-bottom:96px;max-width:900px;margin-left:auto;margin-right:auto">
+<p class="lbl muted">Nosotros</p>
+<h1 class="h1">Responsablemente irreverentes.</h1>
+<p class="body-lg muted">Misfit Labs es un estudio de ingeniería e innovación con sede en Alicante. Trabajamos en inteligencia artificial, robótica, datos, software, transformación digital, I+D+i y formación.</p>
+<p class="body-lg muted">La base es sobria y fiable: experiencia enterprise, método y plazos. Lo poco convencional es deliberado. Una sola pieza se sale de la retícula, y es la que hace que el resto funcione.</p>
+<div class="rule stack g8" style="padding-top:20px">
+<p class="lbl muted">El equipo</p>
+<h2 class="h3">Multidisciplinar y con experiencia enterprise</h2>
+<p class="muted" style="font-size:16px;line-height:24px">Ingeniería, datos, desarrollo y formación en el mismo equipo. Cada proyecto lo lleva gente senior de principio a fin.</p>
+</div>
+</section>
+</div>
+
+<!-- CONTACTO -->
+<div class="page" data-page="contacto" hidden>
+<section class="wrap row" style="padding-top:80px;padding-bottom:96px;gap:56px">
+<div class="stack g20" style="flex:1 1 320px">
+<p class="lbl muted">Contacto</p>
+<h1 class="h1">Hablemos.</h1>
+<p class="body-lg muted">Cuéntanos qué proceso quieres mejorar. Te respondemos en dos días laborables con una propuesta de primer paso o con un «esto no es para nosotros».</p>
+<div class="stack" style="gap:6px;padding-top:8px"><span class="lbl muted">Email</span><a href="mailto:hola@misfitlabs.es" style="font-size:18px">hola@misfitlabs.es</a></div>
+<div class="stack" style="gap:6px"><span class="lbl muted">Oficina</span><span style="font-size:16px;line-height:24px">Avda. Maisonnave 41, 3º B<br>03003 Alicante</span></div>
+</div>
+<div style="flex:999 1 480px;min-width:0">
+<div id="sent" class="dark stack g16" role="status" style="padding:40px" hidden>
+<span class="mark mark-l" style="width:16px;height:16px"></span>
+<h2 class="h3" style="font-size:32px" id="sent-title">Ya casi está.</h2>
+<p class="muted" style="font-size:16px;line-height:24px">Se ha abierto tu programa de correo con el mensaje preparado. Envíalo y te respondemos en dos días laborables. Si no se ha abierto, escríbenos a <a href="mailto:hola@misfitlabs.es" style="color:#C8F031">hola@misfitlabs.es</a>.</p>
+<a class="btn btn-a" href="#/" style="align-self:flex-start">Volver al inicio</a>
+</div>
+<form id="form" novalidate class="stack" style="gap:18px;background:#FFFFFF;border:1px solid #DCDCD6;padding:32px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+<label class="f"><span class="lbl">Nombre *</span><input class="fld" name="nombre" type="text" autocomplete="name"></label>
+<label class="f"><span class="lbl">Empresa</span><input class="fld" name="empresa" type="text" autocomplete="organization"></label>
+</div>
+<label class="f"><span class="lbl">Email *</span><input class="fld" name="email" type="email" autocomplete="email"></label>
+<label class="f"><span class="lbl">Área</span><select class="fld" name="area" id="area"></select></label>
+<label class="f"><span class="lbl">¿Qué quieres mejorar? *</span><textarea class="fld" name="mensaje" rows="5"></textarea></label>
+<label style="display:flex;gap:10px;align-items:flex-start" class="small muted"><input type="checkbox" name="acepto" style="width:18px;height:18px;margin:1px 0 0;accent-color:#141414"><span>He leído la <a href="#/legal">política de privacidad</a> y acepto que Misfit Labs use estos datos para responderme. *</span></label>
+<p id="err" role="alert" class="small" style="color:#B3261E;font-weight:500" hidden></p>
+<div><button class="btn btn-p" type="submit"><span class="mark mark-l"></span>Enviar</button></div>
+</form>
+</div>
+</section>
+</div>
+
+<!-- LEGAL -->
+<div class="page" data-page="legal" hidden>
+<section class="wrap stack g40" style="padding-top:80px;padding-bottom:96px;max-width:860px;margin-left:auto;margin-right:auto">
+<div class="stack g16"><p class="lbl muted">Legal</p><h1 class="h1" style="font-size:48px">Aviso legal, privacidad y cookies</h1></div>
+<div class="rule stack g12" style="padding-top:20px">
+<h2 style="font-size:24px;font-weight:600">Aviso legal</h2>
+<p style="font-size:16px;line-height:26px">Titular: Misfit Labs S.L.U. (sociedad unipersonal) · NIF B05924212 · Avda. Maisonnave 41, 3º B, 03003 Alicante · hola@misfitlabs.es · Inscrita en el Registro Mercantil de Alicante, [tomo, folio y hoja pendientes].</p>
+</div>
+<div class="rule stack g12" style="padding-top:20px">
+<h2 style="font-size:24px;font-weight:600">Privacidad</h2>
+<p style="font-size:16px;line-height:26px">Los datos que nos envías por email o desde el formulario de contacto los trata Misfit Labs S.L.U. solo para responder a tu consulta. No se ceden a terceros salvo obligación legal. Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición escribiendo a hola@misfitlabs.es.</p>
+</div>
+<div class="rule stack g12" style="padding-top:20px">
+<h2 style="font-size:24px;font-weight:600">Cookies</h2>
+<p style="font-size:16px;line-height:26px">Esta web no instala cookies propias ni usa herramientas de analítica o publicidad. Las tipografías se cargan desde Google Fonts.</p>
+</div>
+</section>
+</div>
+
+</main>
+
+<footer class="dark">
+<div class="wrap stack g40" style="padding-top:56px;padding-bottom:40px">
+<div class="row" style="justify-content:space-between;gap:32px">
+<div class="stack g16">
+<img src="assets/misfit-lockup-negative.svg" alt="misfit labs" style="height:32px;width:auto">
+<p class="lbl" style="color:#C8F031">Unconventional by design.</p>
+</div>
+<div class="row" style="gap:48px">
+<div class="stack">
+<span class="lbl muted" style="padding-bottom:8px">Estudio</span>
+<a class="fl" href="#/servicios">Servicios</a>
+<a class="fl" href="#/salud">Salud</a>
+<a class="fl" href="#/academy">Academy</a>
+<a class="fl" href="#/como-trabajamos">Cómo trabajamos</a>
+<a class="fl" href="#/nosotros">Nosotros</a>
+</div>
+<div class="stack">
+<span class="lbl muted" style="padding-bottom:8px">Contacto</span>
+<a class="fl" href="mailto:hola@misfitlabs.es">hola@misfitlabs.es</a>
+<span class="muted" style="font-size:14px;line-height:28px">Avda. Maisonnave 41, 3º B</span>
+<span class="muted" style="font-size:14px;line-height:28px">03003 Alicante</span>
+</div>
+</div>
+</div>
+<div class="row" style="justify-content:space-between;gap:12px;border-top:1px solid #3A3A37;padding-top:20px">
+<span class="lbl muted">© 2026 Misfit Labs S.L.U. · NIF B05924212</span>
+<a class="lbl muted" href="#/legal" style="text-decoration:none">Aviso legal · Privacidad · Cookies</a>
+</div>
+</div>
+</footer>
+
+<script>
+(function () {
+  var P = [
+    { id: 'ia', num: 'ML/01', tag: 'IA', title: 'Estrategia e implantación de IA',
+      short: 'Diagnóstico, casos de uso, agentes y asistentes, gobernanza y cumplimiento.',
+      intro: 'Te ayudamos a decidir dónde aporta la IA en tu empresa y a ponerla a trabajar en procesos reales, con gobernanza y cumplimiento normativo desde el principio.',
+      items: ['Diagnóstico de oportunidades y priorización de casos de uso', 'Diseño y desarrollo de agentes, asistentes y sistemas basados en IA', 'Selección e implantación de herramientas y plataformas de IA', 'Gobernanza de sistemas de IA y cumplimiento normativo (Reglamento Europeo de IA, RGPD)'],
+      para: 'Empresas y entidades públicas que quieren pasar de probar herramientas a tener la IA integrada en su forma de trabajar.' },
+    { id: 'robotica', num: 'ML/02', tag: 'Robótica', title: 'Robótica y automatización',
+      short: 'Sistemas robóticos industriales y de servicios, teleoperados o autónomos.',
+      intro: 'Diseñamos, integramos y ponemos en marcha sistemas de robótica y automatización, desde la ingeniería hasta el mantenimiento.',
+      items: ['Ingeniería, desarrollo e integración de sistemas robóticos', 'Sistemas teleoperados y autónomos basados en IA', 'Visión artificial, sensores y software de control', 'Instalación, puesta en marcha, mantenimiento y alquiler'],
+      para: 'Industria y empresas de servicios con tareas físicas repetitivas, peligrosas o que necesitan precisión.' },
+    { id: 'datos', num: 'ML/03', tag: 'Datos', title: 'Datos y gobernanza',
+      short: 'Integración, calidad, análisis y gobierno de los datos de la empresa.',
+      intro: 'Sin datos fiables no hay IA útil. Ordenamos, conectamos y gobernamos los datos para que sirvan a las decisiones y a los sistemas que los usan.',
+      items: ['Gobernanza de datos: propiedad, calidad, permisos y trazabilidad', 'Integración e interoperabilidad entre sistemas', 'Análisis de datos y cuadros de mando para la dirección', 'Preparación de datos para proyectos de IA'],
+      para: 'Organizaciones con la información repartida entre sistemas, hojas de cálculo y personas.' },
+    { id: 'software', num: 'ML/04', tag: 'Software', title: 'Desarrollo de software',
+      short: 'Aplicaciones, webs e integraciones a medida, y producto propio como servicio.',
+      intro: 'Diseñamos, desarrollamos, probamos y mantenemos software por encargo, y lo integramos con lo que ya tienes.',
+      items: ['Aplicaciones, plataformas y sitios web a medida', 'Integración con ERP, CRM y otros sistemas de la empresa', 'Pruebas, mantenimiento y soporte', 'Soluciones propias en la nube (SaaS)'],
+      para: 'Empresas que necesitan una herramienta que no existe en el mercado o que encaje con sus procesos.' },
+    { id: 'transformacion', num: 'ML/05', tag: 'Transformación', title: 'Transformación digital y dirección técnica',
+      short: 'Estrategia digital, dirección técnica externalizada y desarrollo de negocio.',
+      intro: 'Acompañamos a la dirección en la transformación digital y, cuando hace falta, asumimos la dirección técnica de sus sistemas y plataformas.',
+      items: ['Diagnóstico y hoja de ruta de transformación digital', 'Dirección, gestión y gobernanza técnica externalizada', 'Consultoría informática y arquitectura de sistemas', 'Planes de negocio, modelos de negocio tecnológicos y lanzamiento de productos'],
+      para: 'Pymes y organizaciones sin dirección técnica propia, o que necesitan una visión independiente.' },
+    { id: 'idi', num: 'ML/06', tag: 'I+D+i', title: 'I+D+i y financiación',
+      short: 'Proyectos de investigación e innovación, ayudas, subvenciones y consorcios.',
+      intro: 'Investigamos, desarrollamos e innovamos por cuenta propia o de terceros, y te ayudamos a financiarlo con instrumentos públicos.',
+      items: ['Proyectos de investigación, desarrollo experimental e innovación', 'Preparación y tramitación de ayudas, subvenciones y préstamos de I+D+i', 'Justificación técnica y económica de proyectos financiados', 'Gestión de proyectos colaborativos y consorcios nacionales y europeos'],
+      para: 'Empresas con una idea tecnológica que necesita desarrollo y financiación para salir adelante.' },
+    { id: 'academy', num: 'ML/07', tag: 'Academy', title: 'Formación',
+      short: 'Formación en IA, tecnología e innovación, presencial, online o mixta.' }
+  ];
+  var STEPS = [
+    { num: '01', title: 'Diagnóstico corto', text: 'Entendemos el negocio y elegimos dónde está la mejora más clara. Sin informes de cien páginas.', long: 'Hablamos con dirección y con quien hace el trabajo. Salimos con una lista corta de oportunidades priorizadas por impacto y esfuerzo, y una elegida para empezar.' },
+    { num: '02', title: 'Una mejora piloto', text: 'Una persona, una tarea, un caso real y un resultado que se puede comprobar.', long: 'Construimos la primera mejora sobre un caso real y la medimos antes y después. Si no funciona, se ve rápido y cuesta poco. Si funciona, ya tienes un resultado y un aliado dentro.' },
+    { num: '03', title: 'Implantar y crecer', text: 'Lo que funciona se extiende al resto del equipo y se queda en tu empresa.', long: 'Extendemos la mejora, formamos al equipo y documentamos lo necesario para que el conocimiento viva en tu empresa, no en nuestra cabeza. Después, la siguiente mejora.' }
+  ];
+  var RULES = [
+    { title: 'Máximo tres mejoras abiertas', text: 'Pocas cosas a la vez y bien terminadas. Abrir frentes es fácil. Cerrarlos es lo que da resultados.' },
+    { title: 'Medido o no cuenta', text: 'Cada mejora tiene un antes y un después comprobable: tiempo, errores, coste o calidad.' },
+    { title: 'Lo que montamos es tuyo', text: 'El conocimiento, los procedimientos y los datos se quedan en tu nube, con tus permisos.' }
+  ];
+  var SALUD = [
+    { title: 'Asistentes conversacionales', text: 'Chatbots y asistentes para la atención y orientación de pacientes y ciudadanos.' },
+    { title: 'Apoyo a la decisión clínica', text: 'Herramientas que ayudan a los profesionales con información relevante en el momento oportuno.' },
+    { title: 'Datos de salud', text: 'Análisis, interoperabilidad y gobernanza de datos clínicos y asistenciales.' },
+    { title: 'Telemedicina y teleasistencia', text: 'Plataformas para atender y acompañar a distancia.' },
+    { title: 'Sistemas de información clínica', text: 'Integración y desarrollo alrededor de la historia clínica electrónica.' },
+    { title: 'Consultoría y formación', text: 'Acompañamiento a equipos sanitarios para usar la IA con seguridad y criterio.' }
+  ];
+  var ACADEMY = [
+    { num: '01 · IN-COMPANY', title: 'Formación para tu equipo', text: 'Sesiones presenciales con los casos y las herramientas de tu empresa.' },
+    { num: '02 · ONLINE', title: 'Programas online y mixtos', text: 'Itinerarios con plataforma propia, vídeo y tutorías, para equipos repartidos.' },
+    { num: '03 · LÍDERES', title: 'IA para dirección', text: 'Criterio para decidir qué hacer con la IA, cómo gobernarla y cómo medirla.' },
+    { num: '04 · A MEDIDA', title: 'Contenidos y materiales', text: 'Diseño de cursos, guías y materiales formativos para tu organización.' }
+  ];
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function href(p) { return p.id === 'academy' ? '#/academy' : '#/servicios/' + p.id; }
+
+  var home = document.getElementById('home-cards');
+  P.forEach(function (p) {
+    home.appendChild(el('a', { class: 'card', href: href(p) }, [
+      el('span', { class: 'lbl tag', text: p.num + ' ' + p.tag }),
+      el('span', { class: 'h4', text: p.title }),
+      el('span', { class: 'small muted', text: p.short })
+    ]));
+  });
+  home.appendChild(el('a', { class: 'card dark', href: '#/salud' }, [
+    el('span', { class: 'lbl tag lime', text: 'Sector · Salud' }),
+    el('span', { class: 'h4', text: 'Tecnología e IA para salud y ciencias de la vida' }),
+    el('span', { class: 'small muted', text: 'Asistentes conversacionales, datos de salud e interoperabilidad para servicios públicos y privados.' })
+  ]));
+
+  var hs = document.getElementById('home-steps');
+  STEPS.forEach(function (s) {
+    hs.appendChild(el('div', { class: 'rule stack g10' }, [
+      el('span', { class: 'lbl muted', text: s.num }),
+      el('h3', { class: 'h3', style: 'font-size:24px', text: s.title }),
+      el('p', { class: 'muted', style: 'font-size:16px;line-height:24px', text: s.text })
+    ]));
+  });
+
+  var sl = document.getElementById('serv-list');
+  P.forEach(function (p) {
+    sl.appendChild(el('a', { class: 'lrow', href: href(p) }, [
+      el('span', { class: 'stack g10' }, [el('span', { class: 'lbl muted', text: p.num + ' · ' + p.tag }), el('span', { class: 'h3', text: p.title })]),
+      el('span', { class: 'muted', style: 'font-size:16px;line-height:24px' }, [p.short + ' ', el('span', { class: 'go', text: 'Ver detalle →' })])
+    ]));
+  });
+
+  var sg = document.getElementById('salud-grid');
+  SALUD.forEach(function (s) {
+    sg.appendChild(el('div', { class: 'card', style: 'min-height:0;gap:10px' }, [
+      el('span', { class: 'mark' }), el('h3', { class: 'h4', text: s.title }), el('p', { class: 'small muted', text: s.text })
+    ]));
+  });
+
+  var ag = document.getElementById('academy-grid');
+  ACADEMY.forEach(function (a) {
+    ag.appendChild(el('div', { class: 'stack g10', style: 'background:#F2F1EC;border-radius:2.5px;padding:24px' }, [
+      el('span', { style: 'font-family:"Martian Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em', text: a.num }),
+      el('h3', { class: 'h4', text: a.title }),
+      el('p', { class: 'small', style: 'color:#3d3d3a', text: a.text })
+    ]));
+  });
+
+  var ms = document.getElementById('metodo-steps');
+  STEPS.forEach(function (s) {
+    ms.appendChild(el('div', { class: 'lrow', style: 'border-top:2px solid #141414;padding:32px 0' }, [
+      el('div', { style: 'display:flex;gap:20px;align-items:baseline' }, [
+        el('span', { style: 'font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:500;color:#55554F', text: s.num }),
+        el('h2', { class: 'h3', text: s.title })
+      ]),
+      el('p', { class: 'muted', style: 'font-size:17px;line-height:26px', text: s.long })
+    ]));
+  });
+
+  var mr = document.getElementById('metodo-rules');
+  RULES.forEach(function (r) {
+    mr.appendChild(el('div', { class: 'stack g10' }, [
+      el('span', { class: 'mark' }), el('h3', { class: 'h4', text: r.title }), el('p', { class: 'muted', style: 'font-size:15px;line-height:22px', text: r.text })
+    ]));
+  });
+
+  // Áreas del formulario
+  var AREAS = ['Todavía no lo sé'].concat(P.map(function (p) { return p.num + ' ' + (p.id === 'academy' ? 'Formación' : p.title); }), ['Sector salud']);
+  var areaSel = document.getElementById('area');
+  AREAS.forEach(function (a) { areaSel.appendChild(el('option', { value: a, text: a })); });
+
+  // Navegación
+  var TITLES = { inicio: 'Misfit Labs · Estudio de ingeniería e innovación', servicios: 'Servicios', salud: 'Salud', academy: 'Academy', 'como-trabajamos': 'Cómo trabajamos', nosotros: 'Nosotros', contacto: 'Contacto', legal: 'Aviso legal, privacidad y cookies' };
+  function route() {
+    var parts = (location.hash || '#/').replace(/^#\/?/, '').split('/');
+    var page = parts[0] || 'inicio', sub = parts[1];
+    var title = TITLES[page];
+    if (page === 'servicios' && sub) {
+      var p = P.filter(function (x) { return x.id === sub && x.items; })[0];
+      if (p) {
+        page = 'practica'; title = p.title;
+        document.getElementById('p-tag').textContent = p.num + ' ' + p.tag;
+        document.getElementById('p-title').textContent = p.title;
+        document.getElementById('p-intro').textContent = p.intro;
+        document.getElementById('p-para').textContent = p.para;
+        document.getElementById('p-cta').setAttribute('href', '#/contacto/' + p.id);
+        var ul = document.getElementById('p-items'); ul.textContent = '';
+        p.items.forEach(function (it) { ul.appendChild(el('li', {}, [el('span', { class: 'mark' }), el('span', { text: it })])); });
+      }
+    }
+    if (page === 'contacto') {
+      var pre = { salud: 'Sector salud', academy: 'ML/07 Formación' }[sub];
+      var pp = P.filter(function (x) { return x.id === sub; })[0];
+      if (!pre && pp) pre = pp.num + ' ' + (pp.id === 'academy' ? 'Formación' : pp.title);
+      if (pre) areaSel.value = pre;
+      document.getElementById('form').hidden = false;
+      document.getElementById('sent').hidden = true;
+    }
+    if (!document.querySelector('[data-page="' + page + '"]')) { page = 'inicio'; title = TITLES.inicio; }
+    document.querySelectorAll('.page').forEach(function (s) { s.hidden = s.getAttribute('data-page') !== page; });
+    var active = page === 'practica' ? 'servicios' : page;
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = page === 'inicio' ? TITLES.inicio : title + ' · Misfit Labs';
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Formulario: valida y prepara el email
+  var form = document.getElementById('form'), err = document.getElementById('err');
+  form.addEventListener('input', function () { err.hidden = true; });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var nombre = f.nombre.value.trim(), email = f.email.value.trim(), msg = f.mensaje.value.trim();
+    var fail = '';
+    if (!nombre || !email || !msg) fail = 'Falta algún campo obligatorio: nombre, email y qué quieres mejorar.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail = 'Revisa el email: no parece una dirección válida.';
+    else if (!f.acepto.checked) fail = 'Para enviarlo tienes que aceptar la política de privacidad.';
+    if (fail) { err.textContent = fail; err.hidden = false; return; }
+    var body = 'Nombre: ' + nombre + '\nEmpresa: ' + f.empresa.value.trim() + '\nEmail: ' + email + '\nÁrea: ' + f.area.value + '\n\n' + msg;
+    window.location.href = 'mailto:hola@misfitlabs.es?subject=' + encodeURIComponent('Contacto web · ' + f.area.value) + '&body=' + encodeURIComponent(body);
+    document.getElementById('sent-title').textContent = 'Ya casi está, ' + nombre + '.';
+    form.hidden = true;
+    document.getElementById('sent').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
