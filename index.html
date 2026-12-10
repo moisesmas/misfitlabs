@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Misfit Labs · Estudio de ingeniería e innovación</title>
 <meta name="description" content="Misfit Labs es un estudio de ingeniería e innovación en Alicante: inteligencia artificial, robótica, datos, software, transformación digital, I+D+i y formación.">
 <meta property="og:title" content="Misfit Labs · Estudio de ingeniería e innovación">
@@ -78,10 +79,28 @@ label.f{display:flex;flex-direction:column;gap:6px}
 footer a.fl,footer button.fl{color:#F2F1EC;font-size:14px;line-height:28px;text-decoration:none}
 footer a.fl:hover{text-decoration:underline;color:#F2F1EC}
 .page[hidden]{display:none}
+/* clave de acceso (solo para que no se vea por casualidad: no es seguridad) */
+#gate{display:none}
+html.locked header,html.locked main,html.locked footer{display:none}
+html.locked #gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
 @media (max-width:760px){.hide-m{display:none !important}.h1,.h1.xl{font-size:40px}.h2{font-size:32px}.sec{padding-top:56px;padding-bottom:64px}}
 </style>
+<script>
+function mlHash(s){var h=5381;for(var i=0;i<s.length;i++){h=(Math.imul(h,33)^s.charCodeAt(i))>>>0}return h}
+try{if(sessionStorage.getItem('ml-ok')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}
+</script>
 </head>
 <body>
+
+<div id="gate">
+<form id="gate-form" class="stack g20" style="width:100%;max-width:380px;background:#FFFFFF;border:1px solid #DCDCD6;padding:32px">
+<img src="assets/misfit-lockup.svg" alt="misfit labs" style="height:28px;width:auto;align-self:flex-start">
+<p class="muted" style="font-size:16px;line-height:24px">Web en preparación. Introduce la clave para verla.</p>
+<label class="f"><span class="lbl">Clave</span><input class="fld" id="gate-pass" type="password" autocomplete="off" autofocus></label>
+<p id="gate-err" role="alert" class="small" style="color:#B3261E;font-weight:500" hidden>Clave incorrecta.</p>
+<button class="btn btn-p" type="submit" style="align-self:flex-start"><span class="mark mark-l"></span>Entrar</button>
+</form>
+</div>
 
 <header>
 <div class="wrap hdr">
@@ -359,6 +378,21 @@ footer a.fl:hover{text-decoration:underline;color:#F2F1EC}
 </footer>
 
 <script>
+(function () {
+  var gate = document.getElementById('gate-form');
+  gate.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('gate-pass').value.trim().toLowerCase();
+    if (mlHash(v) === 169841599) {
+      try { sessionStorage.setItem('ml-ok', '1'); } catch (x) {}
+      document.documentElement.classList.remove('locked');
+      window.scrollTo(0, 0);
+    } else {
+      document.getElementById('gate-err').hidden = false;
+    }
+  });
+  document.getElementById('gate-pass').addEventListener('input', function () { document.getElementById('gate-err').hidden = true; });
+})();
 (function () {
   var P = [
     { id: 'ia', num: 'ML/01', tag: 'IA', title: 'Estrategia e implantación de IA',
